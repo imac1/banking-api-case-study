@@ -8,6 +8,8 @@ This portfolio case study examines how a client can recover the original payment
 **Test run** · 22 HTTP requests · 51 assertions passed · 0 failures  
 **Tools** · Postman, Newman, Node.js, JUnit XML
 
+![Newman run summary showing 51 successful assertions](summary.png)
+
 ## What the tests showed
 
 | Business risk | Observed behavior |
@@ -20,6 +22,8 @@ This portfolio case study examines how a client can recover the original payment
 ## The timeout case
 
 The simulated gateway returned HTTP 504 after the service saved the payment. A retry with the original key returned HTTP 200. A further retry returned the same payment ID. A new creation response (HTTP 201) would have failed the test.
+
+![HTTP checks for the timeout and two successful retries](recovery.png)
 
 **Product recommendation** — Preserve the original payment reference during recovery. Show the customer that confirmation is pending until the service returns a definitive result.
 
